@@ -1,69 +1,108 @@
-
 # Swarm Robots – ROS 2 Based Autonomous Mobile Robot with LiDAR Obstacle Avoidance
 
 ## Project Overview
 
-This project focuses on developing an autonomous mobile robot using ROS 2 and LiDAR-based obstacle detection.
+This project focuses on developing a ROS 2 based autonomous mobile robot capable of detecting nearby obstacles using LiDAR and avoiding collisions through reactive obstacle avoidance.
 
-The robot uses real-time LiDAR scan data to identify obstacles and make movement decisions. It adjusts its speed and turning direction to navigate around obstacles.
+The system uses ROS 2 Humble running on Ubuntu 22.04.
 
-## Objectives
+## Project Architecture
 
-- Develop an autonomous mobile robot using ROS 2.
-- Integrate LiDAR for environmental sensing.
-- Detect obstacles using real-time LaserScan data.
-- Implement obstacle avoidance behaviour.
-- Control DC motors through an L298N motor driver.
-- Visualize LiDAR data using RViz2.
+```text
+        LiDAR Sensor
+             |
+             v
+       /scan Topic
+             |
+             v
+    Obstacle Avoidance
+          Node
+             |
+             v
+       /cmd_vel Topic
+             |
+             v
+      Motor Controller
+          Node
+             |
+             v
+        Motor Driver
+             |
+             v
+       DC Motors
+```
 
 ## Hardware Requirements
 
 - Raspberry Pi 4
-- YDLIDAR sensor
-- L298N motor driver
-- DC geared motors
-- Robot chassis and wheels
-- Battery and power connections
+- LiDAR Sensor (YDLIDAR)
+- L298N Motor Driver
+- DC Geared Motors
+- Robot Chassis
+- Power Supply
 
 ## Software Requirements
 
-- Ubuntu 22.04
+- Ubuntu 22.04 LTS
 - ROS 2 Humble
 - Python 3
-- RViz2
 - YDLIDAR ROS 2 Driver
-- RPi.GPIO
+- RViz2
 
-## System Architecture
+## Repository Structure
 
-1. LiDAR scans the surrounding environment.
-2. LaserScan data is published on the `/scan` topic.
-3. The obstacle avoidance node processes the scan data.
-4. The controller determines the required linear and angular velocity.
-5. Velocity commands are published on `/cmd_vel`.
-6. The motor controller receives velocity commands.
-7. The L298N driver controls the left and right motors.
+```text
+Swarm-Robots-ROS2-Obstacle-Avoidance/
+│
+├── README.md
+├── scripts/
+│   ├── motor_control.py
+│   └── obstacle_avoidance.py
+│
+├── robot_description/
+│   └── urdf/
+│
+└── documentation/
+    ├── All Packages
+    ├── Dependencies
+    ├── Nodes
+    └── Topics
+```
 
-## Main Features
+## Installation
 
-- Real-time LiDAR-based obstacle detection.
-- Front, left and right obstacle distance analysis.
-- Adaptive forward speed.
-- Direction-based obstacle avoidance.
-- Smooth acceleration and deceleration.
-- ROS 2 topic-based communication.
-- RViz2 LiDAR visualization.
+### 1. Install ROS 2 Humble
 
-## ROS 2 Packages
+Install ROS 2 Humble on Ubuntu 22.04.
 
-- `bumpy_firmware` – Motor controller.
-- `bumpy_navigation` – Obstacle avoidance.
-- `ydlidar_ros2_driver` – LiDAR driver.
-- `ydlidar_sdk` – LiDAR communication library.
+Official documentation:
+https://docs.ros.org/en/humble/Installation.html
 
-## Project Execution
+### 2. Install Required Dependencies
 
-### 1. Start LiDAR
+Update the package list:
+
+```bash
+sudo apt update
+```
+
+Install ROS 2 development tools:
+
+```bash
+sudo apt install python3-colcon-common-extensions
+```
+
+Install RViz2:
+
+```bash
+sudo apt install ros-humble-rviz2
+```
+
+Additional dependencies may be required depending on the robot configuration.
+
+## Execution Instructions
+
+### Terminal 1 – Start LiDAR Driver
 
 ```bash
 source /opt/ros/humble/setup.bash
@@ -71,7 +110,7 @@ source ~/bumpy_ws/install/setup.bash
 ros2 launch ydlidar_ros2_driver ydlidar_launch.py
 ```
 
-### 2. Start Motor Controller
+### Terminal 2 – Start Motor Controller
 
 ```bash
 source /opt/ros/humble/setup.bash
@@ -79,7 +118,7 @@ source ~/bumpy_ws/install/setup.bash
 ros2 run bumpy_firmware control
 ```
 
-### 3. Start Obstacle Avoidance
+### Terminal 3 – Start Obstacle Avoidance
 
 ```bash
 source /opt/ros/humble/setup.bash
@@ -87,28 +126,42 @@ source ~/bumpy_ws/install/setup.bash
 ros2 run bumpy_navigation obstacle_avoidance
 ```
 
-### 4. Start RViz2
+### Terminal 4 – Visualize Using RViz2
 
 ```bash
 source /opt/ros/humble/setup.bash
 rviz2
 ```
 
-Set the Fixed Frame to `laser_frame` and add the `/scan` LaserScan topic.
+## Main Features
+
+- LiDAR-based obstacle detection.
+- Real-time laser scan data processing.
+- ROS 2 topic communication.
+- Reactive obstacle avoidance.
+- Motor control through velocity commands.
+- Robot visualization using RViz2.
+
+## ROS 2 Communication
+
+| Topic | Purpose |
+|---|---|
+| `/scan` | LiDAR sensor data |
+| `/cmd_vel` | Robot velocity commands |
 
 ## Project Outcome
 
-Developed a ROS 2 based mobile robot system integrating LiDAR sensing, motor control and reactive obstacle avoidance with adaptive speed and smooth turning behaviour.
+The project demonstrates a ROS 2 based mobile robot architecture integrating LiDAR sensing, obstacle detection, and motor control for reactive obstacle avoidance.
 
 ## Future Improvements
 
-- SLAM-based environment mapping.
-- Autonomous path planning.
-- Navigation using Nav2.
-- Improved obstacle detection and localization.
+- SLAM-based mapping.
+- Autonomous navigation using Nav2.
+- Improved obstacle detection.
+- Path planning and localization.
 
-## Author
+---
 
-**Seshanth T.**
-
-M.Tech – Robotics and Artificial Intelligence
+**Author:** Seshanth T.  
+**Domain:** Robotics and Artificial Intelligence  
+**Platform:** ROS 2 Humble
