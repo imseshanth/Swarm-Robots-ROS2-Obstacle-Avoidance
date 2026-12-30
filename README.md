@@ -1,5 +1,7 @@
 # Swarm Robots – ROS 2 Based Autonomous Mobile Robot with LiDAR Obstacle Avoidance
 
+![Swarm Robot](robot-front.jpeg)
+
 ## Project Overview
 
 This project focuses on developing a ROS 2 based autonomous mobile robot capable of detecting nearby obstacles using LiDAR and avoiding collisions through reactive obstacle avoidance.
